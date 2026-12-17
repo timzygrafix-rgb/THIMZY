@@ -82,6 +82,7 @@ export default function AboutMeSection() {
     "CapCut",
     "ChatGPT",
     "Pinterest",
+    "CorelDRAW",
   ];
 
   return (
