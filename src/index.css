@@ -1,0 +1,711 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  font-family: 'Inter', sans-serif;
+  color: #FFFFFF;
+  background: #080808;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --thimzy-orange: #F58220;
+  --thimzy-yellow: #FFD52A;
+  --thimzy-black: #080808;
+  --thimzy-white: #FFFFFF;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--thimzy-black);
+  scroll-behavior: auto;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+.portfolio {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--thimzy-black);
+}
+
+::selection {
+  background: var(--thimzy-orange);
+  color: #080808;
+}
+
+/* =========================================
+   LOGO INTRO
+========================================= */
+
+.logo-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #050505;
+  isolation: isolate;
+}
+
+.intro-glow {
+  position: absolute;
+  z-index: -1;
+  width: min(65vw, 600px);
+  height: 350px;
+  border-radius: 50%;
+  background: var(--thimzy-orange);
+  filter: blur(150px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.logo-stage {
+  position: relative;
+  width: min(78vw, 650px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.intro-logo {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  opacity: 0;
+  will-change: transform, opacity, filter;
+}
+
+.logo-sweep {
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: 0;
+  z-index: 2;
+  width: 24%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 213, 42, 0.5),
+    rgba(255, 255, 255, 0.85),
+    transparent
+  );
+  filter: blur(12px);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.intro-caption {
+  margin-top: 35px;
+  color: var(--thimzy-yellow);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-align: center;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero-section {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 100px 9%;
+  background: var(--thimzy-black);
+  isolation: isolate;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: linear-gradient(to right, black, transparent 90%);
+  pointer-events: none;
+}
+
+.hero-orb {
+  position: absolute;
+  z-index: -1;
+  width: 450px;
+  height: 450px;
+  right: 5%;
+  top: 15%;
+  border-radius: 50%;
+  background: var(--thimzy-orange);
+  opacity: 0.12;
+  filter: blur(150px);
+  pointer-events: none;
+}
+
+.hero-content {
+  width: 100%;
+  max-width: 1300px;
+  margin: auto;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #AAAAAA;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  margin-bottom: 45px;
+}
+
+.hero-eyebrow span {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--thimzy-orange);
+  box-shadow: 0 0 15px var(--thimzy-orange);
+}
+
+.hero-title {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(48px, 9.5vw, 145px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.085em;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+
+.hero-title-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.hero-title-line {
+  display: block;
+  transform-origin: left bottom;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.orange-text {
+  color: var(--thimzy-orange);
+}
+
+.hero-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-top: 65px;
+}
+
+.hero-description {
+  max-width: 370px;
+  color: #AAAAAA;
+  font-size: 11px;
+  line-height: 2;
+  letter-spacing: 0.15em;
+}
+
+.hero-scroll {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: var(--thimzy-yellow);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.hero-scroll svg {
+  animation: scrollFloat 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+.hero-index {
+  position: absolute;
+  bottom: 35px;
+  left: 9%;
+  display: flex;
+  gap: 12px;
+  color: #777777;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+}
+
+.hero-index span:first-child {
+  color: var(--thimzy-orange);
+}
+
+.hero-side-label {
+  position: absolute;
+  right: 30px;
+  top: 50%;
+  writing-mode: vertical-rl;
+  color: #777777;
+  font-size: 8px;
+  letter-spacing: 0.25em;
+}
+
+/* =========================================
+   ABOUT ME SECTION
+   PORTRAIT FIRST — TEXT FOLLOWS
+========================================= */
+
+.about-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  padding: 100px 7% 140px;
+  background: var(--thimzy-black);
+  color: var(--thimzy-white);
+}
+
+/* Subtle background texture */
+
+.about-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+  background-size: 90px 90px;
+  mask-image: linear-gradient(to bottom, transparent, black 25%, black 80%, transparent);
+  pointer-events: none;
+}
+
+.about-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* Ambient orange lighting */
+
+.about-orange-glow {
+  position: absolute;
+  z-index: -1;
+  top: 10%;
+  left: 50%;
+  width: 700px;
+  height: 700px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: rgba(245, 130, 32, 0.09);
+  filter: blur(160px);
+  pointer-events: none;
+}
+
+.about-portrait-glow {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  width: min(70vw, 650px);
+  height: 300px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: rgba(245, 130, 32, 0.18);
+  filter: blur(120px);
+  pointer-events: none;
+}
+
+/* Section top information */
+
+.about-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+  color: #888888;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+}
+
+/* Portrait presentation */
+
+.about-portrait-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 620px;
+  margin: 35px auto 0;
+}
+
+.about-portrait {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: min(100%, 540px);
+  max-height: 680px;
+  object-fit: contain;
+  object-position: center bottom;
+  opacity: 1;
+  will-change: transform, opacity;
+}
+
+.about-portrait-label {
+  position: relative;
+  z-index: 3;
+  margin-top: 18px;
+  color: var(--thimzy-orange);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+/* About text container */
+
+.about-text-area {
+  width: 100%;
+  max-width: 900px;
+  margin: 110px auto 0;
+  text-align: center;
+}
+
+/* Small section labels */
+
+.about-eyebrow {
+  display: block;
+  margin-bottom: 22px;
+  color: var(--thimzy-orange);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+/* Main heading */
+
+.about-heading h2 {
+  margin: 0;
+  font-size: clamp(65px, 11vw, 140px);
+  font-weight: 900;
+  letter-spacing: -8px;
+  line-height: 0.95;
+}
+
+.about-heading h2 span {
+  color: var(--thimzy-orange);
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.about-heading h3 {
+  margin: 32px 0 10px;
+  color: var(--thimzy-white);
+  font-size: clamp(18px, 3vw, 26px);
+  font-weight: 600;
+  letter-spacing: 4px;
+}
+
+.about-profession {
+  display: inline-block;
+  color: #888888;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+}
+
+/* Biography */
+
+.about-biography {
+  max-width: 700px;
+  margin: 50px auto;
+}
+
+.about-biography p {
+  margin-bottom: 24px;
+  color: #AAAAAA;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 2;
+}
+
+.about-biography strong {
+  color: var(--thimzy-white);
+  font-weight: 600;
+}
+
+/* Creative tools */
+
+.about-tools {
+  padding-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.about-tool-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.about-tool {
+  padding: 14px 22px;
+  border: 1px solid rgba(255,255,255,0.18);
+  color: #DDDDDD;
+  font-size: 11px;
+  letter-spacing: 1px;
+  transition:
+    border-color 0.35s ease,
+    color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.about-tool:hover {
+  border-color: var(--thimzy-orange);
+  color: var(--thimzy-orange);
+  transform: translateY(-5px);
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 900px) {
+
+  .about-section {
+    padding: 85px 6% 110px;
+  }
+
+  .about-portrait-stage {
+    min-height: 520px;
+  }
+
+  .about-portrait {
+    max-height: 580px;
+  }
+
+  .about-text-area {
+    margin-top: 85px;
+  }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 650px) {
+
+  /* Logo intro */
+
+  .logo-stage {
+    width: 88vw;
+  }
+
+  .intro-caption {
+    font-size: 8px;
+    letter-spacing: 0.2em;
+  }
+
+  /* Hero section */
+
+  .hero-section {
+    padding: 90px 7%;
+  }
+
+  .hero-title {
+    font-size: clamp(43px, 12vw, 80px);
+  }
+
+  .hero-eyebrow {
+    font-size: 8px;
+    letter-spacing: 0.12em;
+  }
+
+  .hero-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-top: 45px;
+  }
+
+  .hero-side-label {
+    right: 10px;
+  }
+
+  .hero-index {
+    left: 7%;
+  }
+
+  /* About section */
+
+  .about-section {
+    padding: 65px 6% 90px;
+  }
+
+  .about-topline {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .about-portrait-stage {
+    min-height: 400px;
+    margin-top: 25px;
+  }
+
+  .about-portrait {
+    width: 100%;
+    max-height: 460px;
+  }
+
+  .about-portrait-label {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .about-text-area {
+    margin-top: 75px;
+  }
+
+  .about-eyebrow {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .about-heading h2 {
+    font-size: clamp(58px, 16vw, 85px);
+    letter-spacing: -4px;
+  }
+
+  .about-heading h3 {
+    font-size: 17px;
+    letter-spacing: 2px;
+  }
+
+  .about-profession {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .about-biography {
+    margin: 35px auto;
+  }
+
+  .about-biography p {
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .about-tools {
+    padding-top: 30px;
+  }
+
+  .about-tool-list {
+    gap: 9px;
+  }
+
+  .about-tool {
+    padding: 11px 14px;
+    font-size: 10px;
+  }
+
+  .about-orange-glow {
+    width: 400px;
+    height: 500px;
+  }
+
+  .about-portrait-glow {
+    width: 90%;
+    height: 200px;
+  }
+
+}
+
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 380px) {
+
+  .about-topline {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .about-portrait-stage {
+    min-height: 350px;
+  }
+
+  .about-portrait {
+    max-height: 410px;
+  }
+
+  .about-heading h2 {
+    font-size: 55px;
+    letter-spacing: -3px;
+  }
+
+  .about-heading h3 {
+    font-size: 15px;
+  }
+
+  .about-tool {
+    padding: 10px 11px;
+    font-size: 9px;
+  }
+
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-scroll svg {
+    animation: none;
+  }
+
+  .about-tool {
+    transition: none;
+  }
+
+}
