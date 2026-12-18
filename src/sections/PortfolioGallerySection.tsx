@@ -63,6 +63,18 @@ export default function PortfolioGallerySection() {
   }, [activeCategory]);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const panel = document.querySelector(".portfolio-gallery-panel");
+    if (!panel) return;
+    const items = panel.querySelectorAll(".portfolio-gallery-artwork");
+    gsap.fromTo(items,
+      { autoAlpha: 0, y: 42, rotateX: -8, scale: .94, transformPerspective: 900 },
+      { autoAlpha: 1, y: 0, rotateX: 0, scale: 1, duration: .62, stagger: .045, ease: "back.out(1.25)", clearProps: "transform" }
+    );
+    return () => gsap.killTweensOf(items);
+  }, [activeCategory, activeClient]);
+
+  useEffect(() => {
     if (activeIndex === null) return;
     const previousOverflow = document.body.style.overflow;
     const onKeyDown = (event: KeyboardEvent) => {
