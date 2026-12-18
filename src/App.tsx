@@ -5,10 +5,7 @@ import LogoIntro from "./components/animations/LogoIntro";
 import HeroSection from "./sections/HeroSection";
 import AboutMeSection from "./sections/AboutMeSection";
 import ExperienceSkillsSection from "./sections/ExperienceSkillsSection";
-import SocialMediaSection from "./sections/SocialMediaSection";
-import BrandIdentitySection from "./sections/BrandIdentitySection";
-import BirthdayDesignsSection from "./sections/BirthdayDesignsSection";
-import BrandFlyerSection from "./sections/BrandFlyerSection";
+import PortfolioGallerySection from "./sections/PortfolioGallerySection";
 import WorkTogetherSection from "./sections/WorkTogetherSection";
 import ConnectWithThimzySection from "./sections/ConnectWithThimzySection";
 import "./App.css";
@@ -29,10 +26,7 @@ function App() {
           <HeroSection />
           <AboutMeSection />
           <ExperienceSkillsSection />
-          <SocialMediaSection />
-          <BrandIdentitySection />
-          <BirthdayDesignsSection />
-          <BrandFlyerSection />
+          <PortfolioGallerySection />
           <WorkTogetherSection />
           <ConnectWithThimzySection />
         </>
