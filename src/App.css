@@ -905,3 +905,33 @@
     transform: scale(.94);
   }
 }
+
+
+/* DESKTOP PORTFOLIO LIGHTBOX: KEEP EACH DESIGN FULLY VISIBLE AND CENTERED */
+@media (min-width: 901px) {
+  .portfolio-gallery-lightbox {
+    grid-template-columns: 56px minmax(0, 1fr) 56px;
+    gap: 22px;
+    padding: 64px 5vw 38px;
+  }
+
+  .portfolio-gallery-lightbox-preview {
+    width: min(100%, 1120px);
+    height: min(78vh, 900px);
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .portfolio-gallery-lightbox-preview img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100% - 38px);
+    object-fit: contain;
+  }
+
+  .portfolio-gallery-lightbox-preview figcaption {
+    flex: 0 0 auto;
+    margin-top: 2px;
+  }
+}
