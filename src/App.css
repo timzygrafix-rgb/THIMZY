@@ -871,3 +871,37 @@
  .experience-card,.experience-skill,.experience-language,.about-tool,.portfolio-gallery-category-tab,.portfolio-client-filters button,.connect-card,.connect-card-icon { transition:none!important; }
  .portfolio-gallery-lightbox,.portfolio-gallery-lightbox-preview img { animation:none!important; }
 }
+
+/* MOBILE PROJECT FORM: KEEP THE CLOSE CONTROL REACHABLE WHILE SCROLLING */
+@media (max-width: 650px) {
+  .project-enquiry-dialog {
+    position: relative;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .project-enquiry-dialog .work-enquiry-close {
+    position: sticky;
+    top: 8px;
+    z-index: 30;
+    display: grid;
+    place-items: center;
+    float: right;
+    width: 48px;
+    height: 48px;
+    margin: -12px -6px -36px 0;
+    border: 1px solid rgba(255,213,42,.55);
+    border-radius: 50%;
+    color: #ffd52a;
+    background: rgba(13,13,13,.96);
+    font-size: 30px;
+    line-height: 1;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+  }
+  .project-enquiry-dialog .work-enquiry-close:active {
+    color: #080808;
+    background: #ffd52a;
+    transform: scale(.94);
+  }
+}
