@@ -796,3 +796,78 @@
 @media(max-width:850px) { .hero-play-ring { right:8%; top:12%; opacity:.7; } .hero-play-cross { right:35%; top:23%; } .hero-play-pill { right:22%; bottom:13%; } .hero-play-note { right:5%; top:50%; } }
 @media(max-width:650px) { .hero-play-ring { width:85px; right:5%; top:12%; opacity:.55; } .hero-play-cross { right:29%; top:20%; transform:scale(.65); } .hero-play-star { right:3%; bottom:20%; transform:scale(.6); } .hero-play-pill { width:66px; height:82px; right:17%; bottom:10%; font-size:8px; } .hero-play-pill strong { font-size:11px; } .hero-play-note { right:3%; top:45%; padding:8px; font-size:7px; } .hero-actions { gap:15px; } .hero-primary-action { padding:12px 14px; font-size:8px; } }
 @media(prefers-reduced-motion:reduce) { .hero-play-object { animation:none!important; } .hero-primary-action { transition:none; } }
+
+
+/* THE WHOLE SITE: IMMERSIVE, PLAYFUL MOTION IN THE EXISTING BRAND COLORS */
+.about-section,.experience-section,.portfolio-gallery-section,.work-together-section,.connect-section { position:relative; isolation:isolate; }
+.about-section::before,.experience-section::before,.portfolio-gallery-section::before,.work-together-section::before,.connect-section::before {
+  content:""; position:absolute; z-index:-1; width:clamp(180px,28vw,420px); aspect-ratio:1; border:1px solid rgba(245,130,32,.12); border-radius:50%; pointer-events:none;
+  box-shadow:0 0 0 22px rgba(255,213,42,.018),0 0 0 48px rgba(245,130,32,.018),0 0 85px rgba(245,130,32,.07);
+  animation:thimzy-orbit-breathe 8s ease-in-out infinite alternate;
+}
+.about-section::before { top:8%; right:-12%; }
+.experience-section::before { top:18%; left:-14%; animation-delay:-2s; }
+.portfolio-gallery-section::before { top:22%; right:-13%; animation-delay:-4s; }
+.work-together-section::before { top:10%; left:-13%; animation-delay:-1s; }
+.connect-section::before { top:15%; right:-12%; animation-delay:-3s; }
+@keyframes thimzy-orbit-breathe { from { transform:translate3d(0,-14px,0) scale(.96); opacity:.55; } to { transform:translate3d(0,18px,0) scale(1.04); opacity:1; } }
+
+/* ABOUT: MAKE THE PORTRAIT FEEL LIKE A FEATURE, NOT A STATIC PHOTO */
+.about-portrait-stage { perspective:1000px; }
+.about-portrait { transform-origin:50% 80%; animation:thimzy-portrait-float 5.5s ease-in-out infinite; filter:drop-shadow(0 24px 35px rgba(245,130,32,.12)); }
+.about-portrait-stage::after { content:""; position:absolute; z-index:0; width:62%; height:18px; left:19%; bottom:8%; border-radius:50%; background:rgba(245,130,32,.22); filter:blur(20px); animation:thimzy-shadow-pulse 5.5s ease-in-out infinite; pointer-events:none; }
+@keyframes thimzy-portrait-float { 0%,100% { transform:translateY(0) rotate(-1deg); } 50% { transform:translateY(-13px) rotate(1deg); } }
+@keyframes thimzy-shadow-pulse { 0%,100% { transform:scale(.92); opacity:.55; } 50% { transform:scale(1.08); opacity:1; } }
+.about-tool { transform:translateZ(0); }
+.about-tool:hover { transform:translateY(-7px) rotate(-2deg) scale(1.06); border-color:#ffd52a; background:rgba(255,213,42,.13); box-shadow:0 9px 24px rgba(245,130,32,.13); }
+
+/* EXPERIENCE: INTERACTIVE TIMELINE CARDS + SKILL CHIPS */
+.experience-card { position:relative; overflow:hidden; transform-style:preserve-3d; transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s ease,background .3s ease,box-shadow .3s ease; }
+.experience-card::before { content:""; position:absolute; top:0; left:0; width:4px; height:100%; background:linear-gradient(#ffd52a,#f58220); transform:scaleY(0); transform-origin:bottom; transition:transform .35s ease; }
+.experience-card:hover { transform:translateX(9px) perspective(900px) rotateY(-2deg); border-color:rgba(255,213,42,.55); background:rgba(245,130,32,.075); box-shadow:0 16px 40px rgba(0,0,0,.2); }
+.experience-card:hover::before { transform:scaleY(1); }
+.experience-number { transition:color .3s ease,transform .3s ease; }
+.experience-card:hover .experience-number { color:#ffd52a; transform:scale(1.2) rotate(-8deg); }
+.experience-skill,.experience-language { transition:transform .25s ease,color .25s ease,text-shadow .25s ease; }
+.experience-skill:hover,.experience-language:hover { transform:translateX(7px); color:#ffd52a; text-shadow:0 0 18px rgba(255,213,42,.25); }
+
+/* PORTFOLIO: A LITTLE THEATRE WHEN FILTERING AND EXPLORING */
+.portfolio-gallery-artwork { transform-style:preserve-3d; }
+.portfolio-gallery-image-button { transform-style:preserve-3d; }
+.portfolio-gallery-image-button::after { content:""; position:absolute; inset:-80% -30%; background:linear-gradient(110deg,transparent 42%,rgba(255,213,42,.18) 50%,transparent 58%); transform:translateX(-65%) rotate(12deg); transition:transform .8s cubic-bezier(.2,.7,.2,1); pointer-events:none; }
+.portfolio-gallery-artwork:hover .portfolio-gallery-image-button::after { transform:translateX(65%) rotate(12deg); }
+.portfolio-gallery-artwork:hover .portfolio-gallery-image-button img { transform:scale(1.075) rotate(.7deg); }
+.portfolio-gallery-lightbox { animation:thimzy-lightbox-in .35s ease both; }
+.portfolio-gallery-lightbox-preview img { animation:thimzy-artwork-in .45s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes thimzy-lightbox-in { from { opacity:0; backdrop-filter:blur(0); } to { opacity:1; backdrop-filter:blur(18px); } }
+@keyframes thimzy-artwork-in { from { opacity:0; transform:scale(.92) rotateY(7deg); } to { opacity:1; transform:scale(1) rotateY(0); } }
+.portfolio-gallery-category-tab,.portfolio-client-filters button { transition:transform .22s ease,color .25s ease,background .25s ease,box-shadow .25s ease; }
+.portfolio-category-tab:hover,.portfolio-client-filters button:hover { transform:translateY(-3px); box-shadow:0 8px 22px rgba(245,130,32,.12); }
+
+/* LET'S WORK: BIG, TACTILE CTA */
+.work-together-cta { position:relative; overflow:hidden; }
+.work-together-cta::before { content:""; position:absolute; inset:0; background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.28) 50%,transparent 75%); transform:translateX(-120%); transition:transform .7s ease; pointer-events:none; }
+.work-together-cta:hover::before { transform:translateX(120%); }
+.work-together-cta:active { transform:scale(.97); }
+
+/* CONTACT: MAKE EACH LINK FEEL LIKE A LITTLE INTERACTIVE OBJECT */
+.connect-card { position:relative; overflow:hidden; transform:translateZ(0); }
+.connect-card::before { content:""; position:absolute; inset:0; background:linear-gradient(120deg,transparent 20%,rgba(255,213,42,.09),transparent 80%); transform:translateX(-110%); transition:transform .65s ease; pointer-events:none; }
+.connect-card:hover::before { transform:translateX(110%); }
+.connect-card-icon { transition:transform .35s cubic-bezier(.2,.8,.2,1),color .25s ease; }
+.connect-card:hover .connect-card-icon { transform:rotate(-12deg) scale(1.18); color:#ffd52a; }
+.connect-logo-wrap img { animation:thimzy-logo-float 4.5s ease-in-out infinite; filter:drop-shadow(0 0 25px rgba(245,130,32,.14)); }
+@keyframes thimzy-logo-float { 0%,100% { transform:translateY(0) rotate(-1deg); } 50% { transform:translateY(-10px) rotate(1deg); } }
+
+/* MOBILE + ACCESSIBILITY: KEEP THE FUN LIGHT AND RESPECT MOTION SETTINGS */
+@media(max-width:650px) {
+ .about-portrait { animation-duration:7s; }
+ .experience-card:hover { transform:translateY(-3px); }
+ .portfolio-gallery-grid { perspective:none; }
+ .connect-card:hover { transform:translateY(-3px); }
+}
+@media(prefers-reduced-motion:reduce) {
+ .about-portrait,.about-portrait-stage::after,.experience-section::before,.about-section::before,.portfolio-gallery-section::before,.work-together-section::before,.connect-section::before,.connect-logo-wrap img { animation:none!important; }
+ .experience-card,.experience-skill,.experience-language,.about-tool,.portfolio-gallery-category-tab,.portfolio-client-filters button,.connect-card,.connect-card-icon { transition:none!important; }
+ .portfolio-gallery-lightbox,.portfolio-gallery-lightbox-preview img { animation:none!important; }
+}
